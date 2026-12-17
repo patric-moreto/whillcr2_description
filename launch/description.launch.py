@@ -20,9 +20,27 @@ def generate_launch_description():
         executable='joint_state_publisher',
         name='joint_state_publisher'
     )
+    left_lidar_link = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        arguments=[
+                '--x', '0.5', '--y', '-1', '--z', '0.5',
+                '--yaw', '0', '--pitch', '0', '--roll', '0',
+                '--frame-id', 'base_link', '--child-frame-id', 'unilidar_left_lidar']
+        )
+    right_lidar_link = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        arguments=[
+                '--x', '0.5', '--y', '1', '--z', '0.5',
+                '--yaw', '0', '--pitch', '0', '--roll', '0',
+                '--frame-id', 'base_link', '--child-frame-id', 'unilidar_right_lidar']
+        )
 
     return LaunchDescription([
         DeclareLaunchArgument(name='model', default_value=default_model_path, description='Absolute path to robot model file'),
         robot_state_publisher_node,
-        joint_state_publisher_node
+        joint_state_publisher_node,
+        left_lidar_link,
+        right_lidar_link
     ])
