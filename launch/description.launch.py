@@ -26,7 +26,7 @@ def generate_launch_description():
         arguments=[
                 '--x', '0.5', '--y', '-1', '--z', '0.5',
                 '--yaw', '0', '--pitch', '0', '--roll', '0',
-                '--frame-id', 'base_link', '--child-frame-id', 'unilidar_left_lidar']
+                '--frame-id', 'base_link', '--child-frame-id', 'unilidar_left_imu_initial']
         )
     right_lidar_link = Node(
         package='tf2_ros',
@@ -34,7 +34,7 @@ def generate_launch_description():
         arguments=[
                 '--x', '0.5', '--y', '1', '--z', '0.5',
                 '--yaw', '0', '--pitch', '0', '--roll', '0',
-                '--frame-id', 'base_link', '--child-frame-id', 'unilidar_right_lidar']
+                '--frame-id', 'base_link', '--child-frame-id', 'unilidar_right_imu_initial']
         )
 
     return LaunchDescription([
